@@ -1,0 +1,12 @@
+Command:
+conda run -n sft python scripts\eval_cartesian_policy.py --model models\dagger_contact_s0_v2.zip --stage 4 --episodes 1000 --enable-hole-contacts
+
+Result:
+stage=4
+hole_contacts=enabled
+episodes=1000
+successes=977
+success_rate=0.977
+avg_return=52.6545
+avg_final_xy_m=0.00305
+avg_final_insert_depth_m=0.02437

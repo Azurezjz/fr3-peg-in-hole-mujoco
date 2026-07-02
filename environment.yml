@@ -1,0 +1,12 @@
+name: fr3-peg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - mujoco==3.2.7
+      - gymnasium==0.29.1
+      - stable-baselines3==2.3.2
+      - torch>=2.0
+      - numpy>=1.23
