@@ -20,19 +20,22 @@ Then check the files that will be committed:
 git status
 ```
 
-Expected important included files:
+Expected important included files for the final multi-hole submission:
 
 ```text
 README.md
 requirements.txt
 environment.yml
-assets/
-fr3_peg_in_hole/
-scripts/
-reports/final_contact_report.md
-reports/final_eval_stage4_contact.txt
-models/dagger_contact_s0_v2.zip
-data/expert_contact_s0_200.npz
+assets/scene/fr3_multi_hole_sanity.xml
+fr3_peg_in_hole/envs/multi_hole_cartesian_env.py
+scripts/train_ppo_cartesian.py
+scripts/bc_train_cartesian.py
+scripts/collect_policy_demos.py
+scripts/eval_cartesian_policy.py
+scripts/eval_policy_router.py
+reports/final_multi_hole_report.md
+reports/final_multi_hole_eval_1200.txt
+models/ppo_multi_router_distill_s4.zip
 ```
 
 Ignored local artifacts include:
@@ -40,15 +43,16 @@ Ignored local artifacts include:
 ```text
 runs/
 __pycache__/
-old intermediate models
-smoke demo data
+intermediate models
+training demonstration data
+debug scripts
 ```
 
 Create the first commit:
 
 ```powershell
 git add .
-git commit -m "Initial FR3 peg-in-hole MuJoCo project"
+git commit -m "Add final FR3 multi-hole peg-in-hole policy"
 ```
 
 After creating an empty GitHub repository, connect and push:

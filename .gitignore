@@ -11,10 +11,18 @@ runs/
 events.out.tfevents.*
 
 models/*
-!models/dagger_contact_s0_v2.zip
+!models/ppo_multi_router_distill_s4.zip
 
 data/*
-!data/expert_contact_s0_200.npz
+
+reports/*
+!reports/final_multi_hole_report.md
+!reports/final_multi_hole_eval_1200.txt
+
+scripts/debug_*.py
+scripts/analyze_eval_failures.py
+scripts/eval_observation_controller.py
+scripts/merge_demo_npz.py
 
 .DS_Store
 Thumbs.db

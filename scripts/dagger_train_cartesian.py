@@ -17,6 +17,11 @@ from fr3_peg_in_hole.envs.peg_in_hole_cartesian_env import (  # noqa: E402
     make_curriculum_config,
     with_hole_contacts,
 )
+from fr3_peg_in_hole.envs.multi_hole_cartesian_env import (  # noqa: E402
+    FR3MultiHoleCartesianEnv,
+    make_multi_hole_config,
+    with_multi_hole_contacts,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -33,6 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument("--enable-hole-contacts", action="store_true")
+    parser.add_argument("--multi-hole", action="store_true")
     return parser.parse_args()
 
 
@@ -76,10 +82,16 @@ def train_bc(
 
 def main() -> None:
     args = parse_args()
-    config = make_curriculum_config(args.stage)
-    if args.enable_hole_contacts:
-        config = with_hole_contacts(config)
-    env = FR3PegInHoleCartesianEnv(config)
+    if args.multi_hole:
+        config = make_multi_hole_config(args.stage)
+        if args.enable_hole_contacts:
+            config = with_multi_hole_contacts(config)
+        env = FR3MultiHoleCartesianEnv(config)
+    else:
+        config = make_curriculum_config(args.stage)
+        if args.enable_hole_contacts:
+            config = with_hole_contacts(config)
+        env = FR3PegInHoleCartesianEnv(config)
     model = PPO.load(args.init_model, env=env, device=args.device)
 
     obs_parts: list[np.ndarray] = []
